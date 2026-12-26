@@ -6,7 +6,7 @@ const ExecutiveCard = ({ executive }) => {
   const src = executive.image ?? image.url ?? FALLBACK_AVATAR;
 
   return (
-    <div className="group ease-in-out transition w-36 lg:w-64 mx-4 my-2 p-1 lg:p-8 bg-white hover:bg-[#6251A7] lg:ring-4 ring-2 ring-[#6251A7] rounded-xl shadow-md transform hover:scale-105 duration-500">
+    <div className="group ease-in-out transition w-full max-w-[9rem] lg:max-w-[16rem] mx-auto my-2 p-1 lg:p-4 xl:p-8 bg-white hover:bg-[#6251A7] lg:ring-4 ring-2 ring-[#6251A7] rounded-xl shadow-md transform hover:scale-105 duration-500">
       <img
         className="h-12 w-12 lg:h-24 lg:w-24 mx-auto rounded-full lg:ring-4 ring-2 ring-[#6251A7] group-hover:ring-[#F8DE22] mt-3 lg:mt-7 object-cover bg-gray-100"
         src={src}

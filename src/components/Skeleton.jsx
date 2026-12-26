@@ -11,7 +11,7 @@ export const CardSkeletonGrid = ({ count = 8 }) => (
     {Array.from({ length: count }).map((_, i) => (
       <div
         key={i}
-        className="w-36 lg:w-64 mx-4 my-2 p-1 lg:p-8 bg-white ring-2 lg:ring-4 ring-[#6251A7]/30 rounded-xl shadow-md"
+        className="w-full max-w-[9rem] lg:max-w-[16rem] mx-auto my-2 p-1 lg:p-4 xl:p-8 bg-white ring-2 lg:ring-4 ring-[#6251A7]/30 rounded-xl shadow-md"
       >
         <Skeleton className="h-12 w-12 lg:h-24 lg:w-24 mx-auto rounded-full mt-3 lg:mt-7" />
         <div className="text-center space-y-2 my-5 lg:my-1">

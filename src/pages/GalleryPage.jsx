@@ -20,14 +20,14 @@ export const GalleryIndexPage = () => {
 
       {!isLoading && !isError && (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {(data ?? []).map((album) => (
+          {(data ?? []).map((album, index) => (
             <Link
               key={album.id}
               to={`/gallery/${album.slug}`}
               className="overflow-hidden rounded-xl bg-white shadow-md transition hover:scale-[1.02]"
             >
               {album.coverUrl ? (
-                <img src={album.coverUrl} alt="" className="aspect-video w-full object-cover" loading="lazy" />
+                <img src={album.coverUrl} alt="" className="aspect-video w-full object-cover" loading={index < 8 ? 'eager' : 'lazy'} />
               ) : (
                 <div className="aspect-video bg-gray-100" />
               )}
@@ -66,13 +66,13 @@ export const AlbumPage = () => {
       {data.description && <p className="mb-6 text-gray-600">{data.description}</p>}
 
       <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        {(data.items ?? []).map((item) => (
+        {(data.items ?? []).map((item, index) => (
           <a key={item.id} href={item.url} target="_blank" rel="noopener noreferrer">
             <img
               src={item.thumbUrl ?? item.url}
               alt={item.title}
               className="aspect-square w-full rounded-lg object-cover transition hover:scale-105"
-              loading="lazy"
+              loading={index < 8 ? 'eager' : 'lazy'}
             />
           </a>
         ))}

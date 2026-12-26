@@ -2,7 +2,6 @@ const LABELS = {
   facebook: 'ফেসবুক',
   twitter: 'টুইটার',
   instagram: 'ইনস্টাগ্রাম',
-  instragram: 'ইনস্টাগ্রাম',
   linkedin: 'লিংকডইন',
   youtube: 'ইউটিউব',
 };
