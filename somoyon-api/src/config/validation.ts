@@ -22,6 +22,7 @@ export const envValidationSchema = Joi.object({
   GOOGLE_HOSTED_DOMAIN: Joi.string().allow('').optional(),
 
   CORS_ORIGINS: Joi.string().default('http://localhost:5173'),
+  ADMIN_URL: Joi.string().uri().default('http://localhost:5174'),
   THROTTLE_TTL: Joi.number().default(60),
   THROTTLE_LIMIT: Joi.number().default(100),
   CACHE_TTL: Joi.number().default(300),

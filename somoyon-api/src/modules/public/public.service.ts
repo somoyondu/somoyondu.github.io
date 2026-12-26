@@ -84,8 +84,8 @@ export class PublicService {
       .sort('year')
       .lean();
     if (!founding) return [];
-    const grouped = await this.committees.positionsGrouped(String((founding as any)._id));
-    return GROUP_ORDER.flatMap((g) => grouped[g] ?? []).map((p: any) => this.map.position(p));
+    const founders = await this.committees.founderPositions(String((founding as any)._id));
+    return founders.map((p: any) => this.map.position(p));
   }
 
   async advisorList() {

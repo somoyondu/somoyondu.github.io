@@ -27,6 +27,7 @@ export default () => ({
     .split(',')
     .map((o) => o.trim())
     .filter(Boolean),
+  adminUrl: process.env.ADMIN_URL || 'http://localhost:5174',
   throttle: {
     ttl: parseInt(process.env.THROTTLE_TTL, 10) || 60,
     limit: parseInt(process.env.THROTTLE_LIMIT, 10) || 100,
@@ -42,6 +43,6 @@ export default () => ({
   },
   swagger: {
     user: process.env.SWAGGER_USER || 'somoyon',
-    password: process.env.SWAGGER_PASSWORD || 'somoyon',
+    password: process.env.SWAGGER_PASSWORD,
   },
 });

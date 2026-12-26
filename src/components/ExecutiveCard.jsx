@@ -17,7 +17,9 @@ const ExecutiveCard = ({ executive }) => {
         width="96"
         height="96"
         onError={(e) => {
-          e.currentTarget.src = FALLBACK_AVATAR;
+          e.currentTarget.onerror = null;
+          e.currentTarget.removeAttribute('srcset');
+          if (e.currentTarget.src !== FALLBACK_AVATAR) e.currentTarget.src = FALLBACK_AVATAR;
         }}
       />
 

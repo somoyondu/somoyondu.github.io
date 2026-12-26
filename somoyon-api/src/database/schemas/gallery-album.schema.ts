@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument, Types } from 'mongoose';
+import { HydratedDocument, SchemaTypes, Types } from 'mongoose';
 import { ContentStatus } from 'src/common/enums';
 
 export type GalleryAlbumDocument = HydratedDocument<GalleryAlbum>;
@@ -18,7 +18,7 @@ export class GalleryAlbum {
   @Prop()
   description?: string;
 
-  @Prop({ type: Types.ObjectId, ref: 'Media' })
+  @Prop({ type: SchemaTypes.ObjectId, ref: 'Media' })
   coverImage?: Types.ObjectId;
 
   @Prop()
@@ -33,8 +33,8 @@ export class GalleryAlbum {
   @Prop({ default: 0 })
   displayOrder: number;
 
-  @Prop({ type: Types.ObjectId, ref: 'User' }) createdBy?: Types.ObjectId;
-  @Prop({ type: Types.ObjectId, ref: 'User' }) updatedBy?: Types.ObjectId;
+  @Prop({ type: SchemaTypes.ObjectId, ref: 'User' }) createdBy?: Types.ObjectId;
+  @Prop({ type: SchemaTypes.ObjectId, ref: 'User' }) updatedBy?: Types.ObjectId;
 }
 
 export const GalleryAlbumSchema = SchemaFactory.createForClass(GalleryAlbum);

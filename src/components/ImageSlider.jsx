@@ -19,6 +19,8 @@ const ImageSlider = ({ children }) => {
     return () => {
       if (timeID) clearTimeout(timeID);
     };
+    // The timer restarts only on slide changes, not on its own id.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slideDone, activeIndex]);
 
   const slideNext = () => {

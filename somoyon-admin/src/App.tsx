@@ -18,6 +18,7 @@ import { LoginPage } from '@/pages/LoginPage';
 import { MediaPage } from '@/pages/MediaPage';
 import { PeoplePage } from '@/pages/PeoplePage';
 import { PostsPage } from '@/pages/PostsPage';
+import { ResetPasswordPage } from '@/pages/ResetPasswordPage';
 import { SettingsPage } from '@/pages/SettingsPage';
 import { UsersPage } from '@/pages/UsersPage';
 
@@ -39,6 +40,7 @@ export default function App() {
           <Toaster position="top-right" richColors closeButton />
           <Routes>
             <Route path="/login" element={<LoginPage />} />
+            <Route path="/reset-password" element={<ResetPasswordPage />} />
 
             <Route element={<ProtectedRoute />}>
               <Route element={<AdminLayout />}>

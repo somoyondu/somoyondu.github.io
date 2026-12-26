@@ -1,14 +1,14 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument, Types } from 'mongoose';
+import { HydratedDocument, SchemaTypes, Types } from 'mongoose';
 
 export type GalleryItemDocument = HydratedDocument<GalleryItem>;
 
 @Schema({ timestamps: true, collection: 'galleryItems' })
 export class GalleryItem {
-  @Prop({ type: Types.ObjectId, ref: 'GalleryAlbum', required: true, index: true })
+  @Prop({ type: SchemaTypes.ObjectId, ref: 'GalleryAlbum', required: true, index: true })
   album: Types.ObjectId;
 
-  @Prop({ type: Types.ObjectId, ref: 'Media', required: true })
+  @Prop({ type: SchemaTypes.ObjectId, ref: 'Media', required: true })
   media: Types.ObjectId;
 
   @Prop()
@@ -24,8 +24,8 @@ export class GalleryItem {
   @Prop({ default: false, index: true })
   isFeatured: boolean;
 
-  @Prop({ type: Types.ObjectId, ref: 'User' }) createdBy?: Types.ObjectId;
-  @Prop({ type: Types.ObjectId, ref: 'User' }) updatedBy?: Types.ObjectId;
+  @Prop({ type: SchemaTypes.ObjectId, ref: 'User' }) createdBy?: Types.ObjectId;
+  @Prop({ type: SchemaTypes.ObjectId, ref: 'User' }) updatedBy?: Types.ObjectId;
 }
 
 export const GalleryItemSchema = SchemaFactory.createForClass(GalleryItem);

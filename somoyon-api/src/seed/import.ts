@@ -123,7 +123,7 @@ async function main() {
       return existing;
     }
 
-    let slugBase = toSlug(imageBase || entry.name, 'person');
+    const slugBase = toSlug(imageBase || entry.name, 'person');
     let slug = slugBase;
     let n = 1;
     while (await Person.exists({ slug, normalizedName: { $ne: normalized } })) {
@@ -143,6 +143,11 @@ async function main() {
       },
       { upsert: true, new: true },
     );
+    // Backfill records created by an earlier run that had no uploaded photos.
+    if (!doc.photo && entry.image && mediaIdByPath.has(entry.image)) {
+      doc.photo = mediaIdByPath.get(entry.image);
+      await doc.save();
+    }
     peopleByKey.set(key, doc);
     return doc;
   }
@@ -218,8 +223,9 @@ async function main() {
         {
           $set: {
             group: 'TOP_LEADER',
-            displayOrder: (order += 1), // founders render before the 2023 board
+            displayOrder: (order += 1),
             isActive: true,
+            isFounder: true,
             photoOverride: row.image ? mediaIdByPath.get(row.image) : undefined,
           },
         },
@@ -295,7 +301,8 @@ async function main() {
 
   settingsPatch.donation.methods = settingsPatch.donation.methods.map((m: any) => {
     const mediaId = m.legacyIcon ? mediaIdByPath.get(m.legacyIcon) : undefined;
-    const { legacyIcon, ...rest } = m;
+    const rest = { ...m };
+    delete rest.legacyIcon;
     return { ...rest, logo: mediaId };
   });
 

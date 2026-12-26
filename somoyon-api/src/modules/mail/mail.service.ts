@@ -40,7 +40,7 @@ export class MailService {
   }
 
   async sendPasswordReset(to: string, name: string, token: string) {
-    const base = this.config.get<string[]>('corsOrigins')?.[0] ?? 'http://localhost:5174';
+    const base = this.config.get<string>('adminUrl').replace(/\/+$/, '');
     const link = `${base}/reset-password?token=${token}`;
     await this.send(
       to,

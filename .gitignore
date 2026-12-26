@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Secrets and build leftovers
+.env
+dist2
+vite.config.js.timestamp-*

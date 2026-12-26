@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument, Types } from 'mongoose';
+import { HydratedDocument, SchemaTypes, Types } from 'mongoose';
 
 export type SiteSettingsDocument = HydratedDocument<SiteSettings>;
 
@@ -27,7 +27,7 @@ export class DonationMethod {
   @Prop({ required: true }) number: string;
   @Prop() type?: string;
   @Prop() iconUrl?: string;
-  @Prop({ type: Types.ObjectId, ref: 'Media' }) logo?: Types.ObjectId;
+  @Prop({ type: SchemaTypes.ObjectId, ref: 'Media' }) logo?: Types.ObjectId;
   @Prop() instructions?: string;
   @Prop({ default: 0 }) displayOrder: number;
   @Prop({ default: true }) isActive: boolean;
@@ -53,10 +53,10 @@ export class SiteSettings {
   @Prop({ default: 'সময়ন' }) siteName: string;
   @Prop() tagline?: string;
 
-  @Prop({ type: Types.ObjectId, ref: 'Media' }) logo?: Types.ObjectId;
-  @Prop({ type: Types.ObjectId, ref: 'Media' }) whiteLogo?: Types.ObjectId;
-  @Prop({ type: Types.ObjectId, ref: 'Media' }) favicon?: Types.ObjectId;
-  @Prop({ type: Types.ObjectId, ref: 'Media' }) heroBackground?: Types.ObjectId;
+  @Prop({ type: SchemaTypes.ObjectId, ref: 'Media' }) logo?: Types.ObjectId;
+  @Prop({ type: SchemaTypes.ObjectId, ref: 'Media' }) whiteLogo?: Types.ObjectId;
+  @Prop({ type: SchemaTypes.ObjectId, ref: 'Media' }) favicon?: Types.ObjectId;
+  @Prop({ type: SchemaTypes.ObjectId, ref: 'Media' }) heroBackground?: Types.ObjectId;
 
   @Prop({ type: Object, default: {} })
   hero?: { headline?: string; subheadline?: string; body?: string; ctaText?: string };
@@ -97,7 +97,7 @@ export class SiteSettings {
   @Prop({ default: false })
   maintenanceMode: boolean;
 
-  @Prop({ type: Types.ObjectId, ref: 'User' }) updatedBy?: Types.ObjectId;
+  @Prop({ type: SchemaTypes.ObjectId, ref: 'User' }) updatedBy?: Types.ObjectId;
 }
 
 export const SiteSettingsSchema = SchemaFactory.createForClass(SiteSettings);

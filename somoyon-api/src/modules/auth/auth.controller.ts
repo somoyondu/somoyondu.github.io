@@ -1,5 +1,5 @@
 import {
-  Body, Controller, Get, HttpCode, Ip, Patch, Post, Req, Res, UseGuards,
+  Body, Controller, Get, HttpCode, Ip, Patch, Post, Req, Res,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';

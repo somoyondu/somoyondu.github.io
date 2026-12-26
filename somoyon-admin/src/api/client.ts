@@ -30,7 +30,18 @@ api.interceptors.request.use((config) => {
 
 let refreshing: Promise<string | null> | null = null;
 
-async function refreshAccessToken(): Promise<string | null> {
+/**
+ * Refresh tokens are single-use, so concurrent callers must share one request;
+ * a second one would look like token reuse and end the session.
+ */
+function refreshAccessToken(): Promise<string | null> {
+  refreshing ??= requestNewToken().finally(() => {
+    refreshing = null;
+  });
+  return refreshing;
+}
+
+async function requestNewToken(): Promise<string | null> {
   try {
     const { data } = await axios.post(
       `${BASE_URL}/auth/refresh`,
@@ -54,10 +65,7 @@ api.interceptors.response.use(
 
     if (status === 401 && original && !original._retried && !original.url?.includes('/auth/')) {
       original._retried = true;
-      refreshing ??= refreshAccessToken().finally(() => {
-        refreshing = null;
-      });
-      const token = await refreshing;
+      const token = await refreshAccessToken();
       if (token) {
         original.headers = { ...original.headers, Authorization: `Bearer ${token}` };
         return api(original);

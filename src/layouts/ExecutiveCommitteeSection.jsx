@@ -25,8 +25,7 @@ const ExecutiveCommitteeSection = () => {
     );
   }
 
-  // The founding committee has its own section on the landing page.
-  const committees = (data ?? []).filter((c) => !c.isFounding || (data ?? []).length === 1);
+  const committees = data ?? [];
 
   return (
     <div id="executives">

@@ -12,7 +12,6 @@ class ErrorBoundary extends Component {
   }
 
   componentDidCatch(error, info) {
-    // eslint-disable-next-line no-console
     console.error('Render error:', error, info);
   }
 

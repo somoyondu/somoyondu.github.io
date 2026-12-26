@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument, Types } from 'mongoose';
+import { HydratedDocument, SchemaTypes, Types } from 'mongoose';
 import { ContentStatus } from 'src/common/enums';
 
 export type CommitteeDocument = HydratedDocument<Committee>;
@@ -31,11 +31,11 @@ export class Committee {
   @Prop({ default: 0 })
   displayOrder: number;
 
-  @Prop({ type: Types.ObjectId, ref: 'Media' })
+  @Prop({ type: SchemaTypes.ObjectId, ref: 'Media' })
   coverImage?: Types.ObjectId;
 
-  @Prop({ type: Types.ObjectId, ref: 'User' }) createdBy?: Types.ObjectId;
-  @Prop({ type: Types.ObjectId, ref: 'User' }) updatedBy?: Types.ObjectId;
+  @Prop({ type: SchemaTypes.ObjectId, ref: 'User' }) createdBy?: Types.ObjectId;
+  @Prop({ type: SchemaTypes.ObjectId, ref: 'User' }) updatedBy?: Types.ObjectId;
 }
 
 export const CommitteeSchema = SchemaFactory.createForClass(Committee);

@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument, Types } from 'mongoose';
+import { HydratedDocument, SchemaTypes, Types } from 'mongoose';
 import { Role } from 'src/common/enums';
 
 export type UserDocument = HydratedDocument<User>;
@@ -21,7 +21,7 @@ export class User {
   @Prop({ type: String, enum: Role, default: Role.EDITOR, index: true })
   role: Role;
 
-  @Prop({ type: Types.ObjectId, ref: 'Media' })
+  @Prop({ type: SchemaTypes.ObjectId, ref: 'Media' })
   avatar?: Types.ObjectId;
 
   @Prop({ default: true })

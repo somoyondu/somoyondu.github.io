@@ -7,8 +7,7 @@ import {
   Logger,
 } from '@nestjs/common';
 import { Request, Response } from 'express';
-import { MongoServerError } from 'mongodb';
-import { Error as MongooseError } from 'mongoose';
+import { Error as MongooseError, mongo } from 'mongoose';
 
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
@@ -43,10 +42,10 @@ export class AllExceptionsFilter implements ExceptionFilter {
       status = HttpStatus.BAD_REQUEST;
       code = 'INVALID_ID';
       message = `Invalid value for '${(exception as any).path}'`;
-    } else if ((exception as MongoServerError)?.code === 11000) {
+    } else if ((exception as mongo.MongoServerError)?.code === 11000) {
       status = HttpStatus.CONFLICT;
       code = 'DUPLICATE_KEY';
-      const key = Object.keys((exception as MongoServerError).keyValue || {})[0];
+      const key = Object.keys((exception as mongo.MongoServerError).keyValue || {})[0];
       message = `A record with this ${key || 'value'} already exists`;
     }
 

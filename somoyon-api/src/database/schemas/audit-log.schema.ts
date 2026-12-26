@@ -1,12 +1,12 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument, Types } from 'mongoose';
+import { HydratedDocument, SchemaTypes, Types } from 'mongoose';
 import { AuditAction } from 'src/common/enums';
 
 export type AuditLogDocument = HydratedDocument<AuditLog>;
 
 @Schema({ timestamps: { createdAt: true, updatedAt: false }, collection: 'auditLogs' })
 export class AuditLog {
-  @Prop({ type: Types.ObjectId, ref: 'User', index: true })
+  @Prop({ type: SchemaTypes.ObjectId, ref: 'User', index: true })
   actor?: Types.ObjectId;
 
   @Prop() actorEmail?: string;

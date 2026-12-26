@@ -5,6 +5,8 @@ import type {
 } from '@/lib/types';
 
 type Query = Record<string, any>;
+/** Reads return a populated Media object; writes send its id. */
+type WithImageId<T, K extends keyof T> = Partial<Omit<T, K>> & { [P in K]?: string };
 
 /* ------------------------------- auth -------------------------------- */
 export const authApi = {
@@ -71,9 +73,9 @@ export const peopleApi = {
     request<{ normalizedName: string; ids: string[]; names: string[]; count: number }[]>({
       url: '/admin/people/duplicates',
     }),
-  create: (body: Partial<Person> & { photo?: string }) =>
+  create: (body: WithImageId<Person, 'photo'>) =>
     request<Person>({ url: '/admin/people', method: 'POST', data: body }),
-  update: (id: string, body: Partial<Person> & { photo?: string }) =>
+  update: (id: string, body: WithImageId<Person, 'photo'>) =>
     request<Person>({ url: `/admin/people/${id}`, method: 'PATCH', data: body }),
   merge: (body: { keepId: string; mergeIds: string[] }) =>
     request<any>({ url: '/admin/people/merge', method: 'POST', data: body }),
@@ -113,9 +115,9 @@ export const committeesApi = {
 /* ----------------------------- advisors ------------------------------ */
 export const advisorsApi = {
   list: (params?: Query) => requestWithMeta<Advisor[]>({ url: '/admin/advisors', params }),
-  create: (body: Partial<Advisor> & { photo?: string }) =>
+  create: (body: WithImageId<Advisor, 'photo'>) =>
     request<Advisor>({ url: '/admin/advisors', method: 'POST', data: body }),
-  update: (id: string, body: Partial<Advisor> & { photo?: string }) =>
+  update: (id: string, body: WithImageId<Advisor, 'photo'>) =>
     request<Advisor>({ url: `/admin/advisors/${id}`, method: 'PATCH', data: body }),
   reorder: (items: { id: string; displayOrder: number }[]) =>
     request<any>({ url: '/admin/advisors/reorder', method: 'PATCH', data: { items } }),
@@ -127,9 +129,9 @@ export const galleryApi = {
   albums: () => request<GalleryAlbum[]>({ url: '/admin/gallery/albums' }),
   album: (id: string) => request<GalleryAlbum>({ url: `/admin/gallery/albums/${id}` }),
   items: (id: string) => request<GalleryItem[]>({ url: `/admin/gallery/albums/${id}/items` }),
-  createAlbum: (body: Partial<GalleryAlbum> & { coverImage?: string }) =>
+  createAlbum: (body: WithImageId<GalleryAlbum, 'coverImage'>) =>
     request<GalleryAlbum>({ url: '/admin/gallery/albums', method: 'POST', data: body }),
-  updateAlbum: (id: string, body: Partial<GalleryAlbum> & { coverImage?: string }) =>
+  updateAlbum: (id: string, body: WithImageId<GalleryAlbum, 'coverImage'>) =>
     request<GalleryAlbum>({ url: `/admin/gallery/albums/${id}`, method: 'PATCH', data: body }),
   removeAlbum: (id: string) => request<any>({ url: `/admin/gallery/albums/${id}`, method: 'DELETE' }),
   bulkAddItems: (albumId: string, mediaIds: string[], isFeatured = false) =>

@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument, Types } from 'mongoose';
+import { HydratedDocument, SchemaTypes, Types } from 'mongoose';
 import { ContentStatus } from 'src/common/enums';
 
 export type EventDocument = HydratedDocument<Event>;
@@ -21,10 +21,10 @@ export class Event {
   @Prop()
   content?: string;
 
-  @Prop({ type: Types.ObjectId, ref: 'Media' })
+  @Prop({ type: SchemaTypes.ObjectId, ref: 'Media' })
   coverImage?: Types.ObjectId;
 
-  @Prop({ type: [{ type: Types.ObjectId, ref: 'Media' }], default: [] })
+  @Prop({ type: [{ type: SchemaTypes.ObjectId, ref: 'Media' }], default: [] })
   gallery: Types.ObjectId[];
 
   @Prop({ required: true, index: true })
@@ -49,8 +49,8 @@ export class Event {
   @Prop()
   publishedAt?: Date;
 
-  @Prop({ type: Types.ObjectId, ref: 'User' }) createdBy?: Types.ObjectId;
-  @Prop({ type: Types.ObjectId, ref: 'User' }) updatedBy?: Types.ObjectId;
+  @Prop({ type: SchemaTypes.ObjectId, ref: 'User' }) createdBy?: Types.ObjectId;
+  @Prop({ type: SchemaTypes.ObjectId, ref: 'User' }) updatedBy?: Types.ObjectId;
 }
 
 export const EventSchema = SchemaFactory.createForClass(Event);

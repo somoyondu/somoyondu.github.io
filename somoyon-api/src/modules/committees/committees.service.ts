@@ -68,7 +68,7 @@ export class CommitteesService extends BaseCrudService<CommitteeDocument> {
   /** Returns positions already grouped so the frontend needs no reshaping. */
   async positionsGrouped(committeeId: string) {
     const rows = await this.positions
-      .find({ committee: committeeId, isActive: true })
+      .find({ committee: committeeId, isActive: true, isFounder: { $ne: true } })
       .populate({ path: 'person', populate: { path: 'photo' } })
       .populate('designation')
       .populate('photoOverride')
@@ -82,6 +82,17 @@ export class CommitteesService extends BaseCrudService<CommitteeDocument> {
       (grouped[key] ??= []).push(row);
     }
     return grouped;
+  }
+
+  /** Founders are flagged positions, rendered in their own section. */
+  async founderPositions(committeeId: string) {
+    return this.positions
+      .find({ committee: committeeId, isActive: true, isFounder: true })
+      .populate({ path: 'person', populate: { path: 'photo' } })
+      .populate('designation')
+      .populate('photoOverride')
+      .sort({ displayOrder: 1 })
+      .lean();
   }
 
   async listPositions(committeeId: string, group?: PositionGroup) {
@@ -189,7 +200,9 @@ export class CommitteesService extends BaseCrudService<CommitteeDocument> {
       updatedBy: userId,
     } as any);
 
-    const sourcePositions = await this.positions.find({ committee: source._id }).lean();
+    const sourcePositions = await this.positions
+      .find({ committee: source._id, isFounder: { $ne: true } })
+      .lean();
     const copyPeople = dto.copyPeople ?? true;
 
     if (copyPeople && sourcePositions.length) {
